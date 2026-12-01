@@ -1,0 +1,37 @@
+digraph F {
+  rankdir=TB; fontname="DejaVu Sans"; nodesep=0.4; ranksep=0.35;
+  node [fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+  s [shape=oval, label="Начало", fillcolor="#C8E6C9"];
+  a [shape=parallelogram, label="Ввод: путь, сигнатуры,\nфлаг «вложенные папки»"];
+  c1 [shape=diamond, label="Данные\nкорректны?"];
+  e1 [shape=box, label="Показать ошибку\nпользователю", fillcolor="#FFCDD2"];
+  b [shape=box, label="Вычислить N = max(смещение + длина шаблона)\nпо выбранным сигнатурам"];
+  w [shape=box, label="Взять следующий элемент\nобхода дерева каталогов"];
+  c2 [shape=diamond, label="Элементы\nесть и нет отмены?"];
+  c3 [shape=diamond, label="Обычный\nфайл?"];
+  r [shape=box, label="Прочитать первые N байт файла"];
+  c4 [shape=diamond, label="Чтение\nудалось?"];
+  err [shape=box, label="Счётчик ошибок++,\nзапись в журнал", fillcolor="#FFE0B2"];
+  m [shape=box, label="Для каждой сигнатуры проверить\nвсе значимые байты шаблона\nначиная со смещения"];
+  c5 [shape=diamond, label="Есть\nсовпадение?"];
+  out [shape=box, label="Добавить файл и сигнатуру\nв таблицу результатов", fillcolor="#C8E6C9"];
+  c6 [shape=diamond, label="Выбран файл\nв таблице?"];
+  md [shape=box, label="Прочитать метаданные: размер, даты, владелец,\nправа, заголовок, SHA-256, проверка расширения"];
+  fin [shape=parallelogram, label="Вывод итогов: просмотрено,\nнайдено, ошибок, время"];
+  t [shape=oval, label="Конец", fillcolor="#C8E6C9"];
+  s -> a -> c1;
+  c1 -> e1 [label="нет"]; e1 -> t;
+  c1 -> b [label="да"]; b -> w -> c2;
+  c2 -> c3 [label="да"];
+  c2 -> fin [label="нет"];
+  c3 -> w [label="нет"];
+  c3 -> r [label="да"]; r -> c4;
+  c4 -> err [label="нет"]; err -> w;
+  c4 -> m [label="да"]; m -> c5;
+  c5 -> out [label="да"]; out -> w;
+  c5 -> w [label="нет"];
+  fin -> c6;
+  c6 -> md [label="да"]; md -> t;
+  c6 -> t [label="нет"];
+}

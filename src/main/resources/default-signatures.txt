@@ -1,0 +1,13 @@
+# База сигнатур. Формат: имя|смещение|шаблон (HEX, ?? - любой байт)|расширения|описание
+Windows PE/DOS (MZ)|0|4D 5A|exe,dll,sys,scr,ocx,cpl|Исполняемый файл Windows или DOS (заголовок MZ)
+Linux ELF|0|7F 45 4C 46|elf,so,o,bin,out,axf,ko|Исполняемый и компонуемый формат ELF (Linux, Unix, Android)
+Mach-O 32 бит BE|0|FE ED FA CE|dylib,bundle,o|Исполняемый файл macOS, 32 бита, big-endian
+Mach-O 32 бит LE|0|CE FA ED FE|dylib,bundle,o|Исполняемый файл macOS, 32 бита, little-endian
+Mach-O 64 бита BE|0|FE ED FA CF|dylib,bundle,o|Исполняемый файл macOS, 64 бита, big-endian
+Mach-O 64 бита LE|0|CF FA ED FE|dylib,bundle,o|Исполняемый файл macOS, 64 бита, little-endian
+Java class|0|CA FE BA BE 00 00 00 ??|class|Байт-код Java: магическое число, minor=0, major<256 (младший байт major-версии любой); возможны совпадения с Mach-O Universal
+Скрипт с shebang|0|23 21|sh,bash,py,pl,rb,run|Текстовый скрипт, запускаемый интерпретатором (строка #!)
+Android DEX|0|64 65 78 0A ?? ?? ?? 00|dex|Исполняемый код Dalvik (Android), версия формата - любая
+WebAssembly|0|00 61 73 6D|wasm|Двоичный модуль WebAssembly
+MSI / OLE2|0|D0 CF 11 E0 A1 B1 1A E1|msi,doc,xls,ppt,msg|Составной файл OLE2: установщик Windows Installer и документы Office
+ZIP / JAR / APK|0|50 4B 03 04|zip,jar,war,apk,aab|Архив ZIP; JAR и APK содержат исполняемый код

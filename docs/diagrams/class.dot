@@ -1,0 +1,53 @@
+digraph G {
+  rankdir=TB; fontname="DejaVu Sans"; nodesep=0.35; ranksep=0.6;
+  node [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="DejaVu Sans", fontsize=9];
+
+  Launcher [label="{Launcher|+ main(args)}"];
+  MainApp [label="{MainApp|- scanner : FileScanner\l- currentTask : ScanTask\l|+ start(stage)\l+ stop()\l- startScan()\l- runScan(request)\l- stopScan()\l}", fillcolor="#E3F2FD"];
+  SignaturePanel [label="{SignaturePanel|- database : SignatureDatabase\l|+ getCheckedSignatures()\l- addSignature()\l- deleteSelected()\l}", fillcolor="#E3F2FD"];
+  ScanControlPanel [label="{ScanControlPanel||+ getPath()\l+ isRecursive()\l+ showError(msg)\l+ setRunning(flag)\l}", fillcolor="#E3F2FD"];
+  ResultsPanel [label="{ResultsPanel|- metadataReader : MetadataReader\l|+ addResult(result)\l+ clear()\l- showMetadata(result)\l}", fillcolor="#E3F2FD"];
+  ScanTask [label="{ScanTask|# call() : ScanSummary\l}", fillcolor="#E3F2FD"];
+  SignatureRow [label="{SignatureRow|- selected : BooleanProperty\l}", fillcolor="#E3F2FD"];
+
+  FileScanner [label="{FileScanner||+ scan(request, listener, cancelled)\l- validate(request)\l}", fillcolor="#FFF8E1"];
+  ScanVisitor [label="{ScanVisitor|- scanned, matches, errors\l|+ visitFile()\l- inspect(file, size)\l- readHeader(file)\l}", fillcolor="#FFF8E1"];
+  ScanListener [label="{«interface»\nScanListener|+ onFileScanned()\l+ onMatch()\l+ onError()\l}", fillcolor="#FFF8E1"];
+  SignatureDatabase [label="{SignatureDatabase|- storage : Path\l|+ load()\l+ save()\l+ add(signature)\l+ remove(name)\l+ findByName(name)\l+ getAll()\l}", fillcolor="#FFF8E1"];
+  SignatureParser [label="{SignatureParser||+ parseHex(text)\l+ parseOffset(text)\l+ create(...)\l+ parseLine(line)\l+ formatLine(sig)\l}", fillcolor="#FFF8E1"];
+  MetadataReader [label="{MetadataReader||+ read(file, signature)\l+ extensionOf(file)\l+ checkExtension(ext, sig)\l}", fillcolor="#FFF8E1"];
+
+  Signature [label="{Signature|- name, description\l- offset : int\l- pattern : byte[]\l- mask : boolean[]\l- extensions : List\l|+ matches(header) : boolean\l+ requiredLength() : int\l+ getHexPattern() : String\l}", fillcolor="#E8F5E9"];
+  ScanRequest [label="{«record»\nScanRequest|root : Path\lsignatures : List\lrecursive : boolean\l|+ maxHeaderSize()\l+ maxDepth()\l}", fillcolor="#E8F5E9"];
+  ScanResult [label="{«record»\nScanResult|path, size, signature\l}", fillcolor="#E8F5E9"];
+  ScanSummary [label="{«record»\nScanSummary|filesScanned, matches,\lerrors, cancelled, elapsed\l|+ describe()\l}", fillcolor="#E8F5E9"];
+  FileMetadata [label="{«record»\nFileMetadata|path, size, dates, owner,\lattributes, sha256, ...\l|+ toDisplayMap()\l}", fillcolor="#E8F5E9"];
+  ExtensionCheck [label="{«enumeration»\nExtensionCheck|MATCH\lMISMATCH\lNO_EXTENSION\lUNKNOWN\l}", fillcolor="#E8F5E9"];
+
+  Launcher -> MainApp [arrowhead=vee, style=dashed, label="запускает"];
+  MainApp -> SignaturePanel [dir=back, arrowtail=odiamond, arrowhead=none];
+  MainApp -> ScanControlPanel [dir=back, arrowtail=odiamond, arrowhead=none];
+  MainApp -> ResultsPanel [dir=back, arrowtail=odiamond, arrowhead=none];
+  MainApp -> ScanTask [arrowhead=vee, label="создаёт"];
+  MainApp -> FileScanner [arrowhead=vee];
+  SignaturePanel -> SignatureRow [arrowhead=vee, label="1..*"];
+  SignaturePanel -> SignatureDatabase [arrowhead=vee];
+  SignaturePanel -> SignatureParser [arrowhead=vee, style=dashed];
+  ResultsPanel -> MetadataReader [arrowhead=vee];
+  ScanTask -> FileScanner [arrowhead=vee];
+  ScanTask -> ScanListener [arrowhead=empty, style=dashed, label="реализует\n(внутр. класс)"];
+  FileScanner -> ScanVisitor [dir=back, arrowtail=diamond, arrowhead=none, label="внутр."];
+  ScanVisitor -> ScanListener [arrowhead=vee];
+  ScanVisitor -> ScanResult [arrowhead=vee, style=dashed, label="создаёт"];
+  FileScanner -> ScanRequest [arrowhead=vee, style=dashed];
+  FileScanner -> ScanSummary [arrowhead=vee, style=dashed];
+  SignatureDatabase -> Signature [arrowhead=vee, label="0..*"];
+  SignatureDatabase -> SignatureParser [arrowhead=vee, style=dashed];
+  SignatureParser -> Signature [arrowhead=vee, style=dashed, label="создаёт"];
+  SignatureRow -> Signature [arrowhead=vee];
+  ScanRequest -> Signature [arrowhead=vee, label="1..*"];
+  ScanResult -> Signature [arrowhead=vee];
+  MetadataReader -> FileMetadata [arrowhead=vee, style=dashed, label="создаёт"];
+  FileMetadata -> ExtensionCheck [arrowhead=vee];
+}

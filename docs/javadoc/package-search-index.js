@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"ru.sigscan"},{"l":"ru.sigscan.exception"},{"l":"ru.sigscan.model"},{"l":"ru.sigscan.service"},{"l":"ru.sigscan.ui"},{"l":"ru.sigscan.util"}];updateSearchResults();

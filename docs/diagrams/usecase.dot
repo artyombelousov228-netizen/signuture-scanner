@@ -1,0 +1,26 @@
+digraph U {
+  rankdir=LR; fontname="DejaVu Sans"; nodesep=0.3;
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [arrowhead=none];
+  user [shape=box, label="Пользователь\n(аналитик ИБ)", style=filled, fillcolor="#FFF3E0"];
+  subgraph cluster_sys {
+    label="Приложение «Поиск исполняемых файлов по сигнатуре»"; style=rounded; fontsize=12;
+    node [shape=ellipse, style=filled, fillcolor="#E3F2FD"];
+    uc1 [label="Выбрать сигнатуры\nдля поиска"];
+    uc2 [label="Задать путь поиска"];
+    uc3 [label="Запустить поиск"];
+    uc4 [label="Остановить поиск"];
+    uc5 [label="Просмотреть найденные\nфайлы и их пути"];
+    uc6 [label="Просмотреть метаданные\nнайденного файла"];
+    uc7 [label="Добавить сигнатуру\nв базу"];
+    uc8 [label="Удалить сигнатуру\nиз базы"];
+    uc9 [label="Проверить введённые\nданные" fillcolor="#FFFDE7"];
+    uc10 [label="Записать событие\nв журнал" fillcolor="#FFFDE7"];
+  }
+  user -> uc1; user -> uc2; user -> uc3; user -> uc4; user -> uc5; user -> uc6; user -> uc7; user -> uc8;
+  edge [arrowhead=vee, style=dashed, fontname="DejaVu Sans", fontsize=9];
+  uc3 -> uc9 [label="«include»"];
+  uc7 -> uc9 [label="«include»"];
+  uc3 -> uc10 [label="«include»"];
+  uc6 -> uc5 [label="«extend»"];
+}
